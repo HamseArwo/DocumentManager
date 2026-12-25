@@ -1,7 +1,7 @@
 
 import pathlib
-from storage import StorageBackend
-current = StorageBackend.getCurrentDirectory()
+from storage import localStorageBackend
+current = localStorageBackend.getCurrentDirectory()
 def validate_filename(name: str) -> bool:
     if not name:
         print("Filename is empty")
