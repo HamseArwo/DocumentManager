@@ -1,6 +1,7 @@
 from typing import Protocol
 from pathlib import Path
 current = Path.cwd() / "database"
+current.mkdir(parents=True, exist_ok=True)
 class StorageBackend(Protocol):
     def save(self, name:str, content:str, overwrite: bool = False) -> None:
         pass

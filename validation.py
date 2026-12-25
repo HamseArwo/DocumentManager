@@ -1,13 +1,11 @@
 
 import pathlib
+import re
 from storage import localStorageBackend
 current = localStorageBackend.getCurrentDirectory()
 def validate_filename(name: str) -> bool:
-    if not name:
-        print("Filename is empty")
-        return False
-    if "/" in name or "\\" or ".." in name:
-        print("Filename contains invalid characters")
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]*", name):
+        print(f"Invalid filename: {name!r}")
         return False
     return True
 
