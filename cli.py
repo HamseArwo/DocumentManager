@@ -1,10 +1,10 @@
 import typer
 from typing import Annotated
-from storage import StorageBackend
+from storage import StorageBackend, LocalStorageBackend
 from validation import validate_filename, file_exists
 
 app = typer.Typer()
-stb = StorageBackend()
+stb : StorageBackend = LocalStorageBackend()
 
 @app.command()
 def add(
@@ -24,6 +24,8 @@ def add(
 def get(name: str):
     if not file_exists(name):
         return
+    if not validate_filename(name):
+        return
     print(f"Getting content of {name}")
     content = stb.get(name)
     print(content)
@@ -38,6 +40,8 @@ def list():
 def delete(name: str):
     if not file_exists(name):
             return
+    if not validate_filename(name):
+        return
     print("Deleting Files...")
     print(stb.delete(name))
 
