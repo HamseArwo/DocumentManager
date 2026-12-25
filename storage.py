@@ -1,7 +1,6 @@
 from typing import Protocol
 from pathlib import Path
 current = Path.cwd() / "database"
-print(current)
 class StorageBackend():
     def save(self, name:str, content:str) -> None:
         file = Path(current / f"{name}")
@@ -28,5 +27,4 @@ class StorageBackend():
         return file.exists()
 
 stb = StorageBackend()
-stb.save("goodbye.txt", "goodbye, world!")
-print(stb.get("goodbye.txt"))
+
