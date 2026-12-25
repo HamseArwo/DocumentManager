@@ -1,8 +1,8 @@
 
 import pathlib
 import re
-from storage import localStorageBackend
-current = localStorageBackend.getCurrentDirectory()
+from storage import LocalStorageBackend
+current = LocalStorageBackend.getCurrentDirectory()
 def validate_filename(name: str) -> bool:
     if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]*", name):
         print(f"Invalid filename: {name!r}")

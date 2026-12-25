@@ -1,10 +1,10 @@
 import typer
 from typing import Annotated
-from storage import StorageBackend, localStorageBackend
+from storage import StorageBackend, LocalStorageBackend
 from validation import validate_filename, file_exists
 
 app = typer.Typer()
-stb = localStorageBackend()
+stb : StorageBackend = LocalStorageBackend()
 
 @app.command()
 def add(

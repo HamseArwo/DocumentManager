@@ -12,7 +12,7 @@ class StorageBackend(Protocol):
     def delete (self, name:str) ->  str:
         pass
 
-class localStorageBackend(StorageBackend):
+class LocalStorageBackend:
     def save(self, name:str, content:str, overwrite: bool = False) -> None:
         file = Path(current / f"{name}")
 
