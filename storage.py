@@ -13,8 +13,6 @@ class StorageBackend():
 
         pass
     def get (self,name:str) -> str:
-        if not self.file_exists(Path(current / f"{name}")):
-            return f"File {name} does not exist!"
         file = Path(current / f"{name}")
         return(file.read_text(encoding="utf-8"))
     def lists (self) -> list[str]:
@@ -22,14 +20,14 @@ class StorageBackend():
         pass
     def delete (self, name:str) ->  str:
         file = Path(current / f"{name}")
-        if self.file_exists(file):
-            file.unlink()
-            return f"File {name} deleted successfully"
+        file.unlink()
+        return f"File {name} deleted successfully"
         
-        return f"File {name} does not exist"
 
-    def file_exists(self, file: Path) -> bool:
-        return file.exists()
+
+    @classmethod
+    def getCurrentDirectory(self) -> Path:
+           return current
 
 stb = StorageBackend()
 

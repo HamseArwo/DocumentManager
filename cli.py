@@ -1,6 +1,7 @@
 import typer
 from typing import Annotated
 from storage import StorageBackend
+from validation import validate_filename, file_exists
 
 app = typer.Typer()
 stb = StorageBackend()
@@ -11,7 +12,8 @@ def add(
     body: Annotated[str, typer.Option("--content", "-c", help="Added content you want in the file")],
     overwrite: Annotated[bool,typer.Option("--overwrite", "-o", help="Overwrite the file if it already exists")] = False
     ):
-
+    if not validate_filename(name):
+        return
     print(f"Filename: {name}")
     print(f"Overwrite: {overwrite}")
     print(f"Content: {body}")
@@ -20,17 +22,22 @@ def add(
 
 @app.command()
 def get(name: str):
+    if not file_exists(name):
+        return
     print(f"Getting content of {name}")
     content = stb.get(name)
     print(content)
 @app.command()
 def list():
     print("Listing files....")
+
     print(*stb.lists(), sep=", ")
 
 
 @app.command()
 def delete(name: str):
+    if not file_exists(name):
+            return
     print("Deleting Files...")
     print(stb.delete(name))
 
