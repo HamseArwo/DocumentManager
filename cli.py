@@ -12,6 +12,7 @@ def add(
     ):
 
     print(f"Adding {name} with the body of {body}")
+    stb.save(name,body)    
 
 
 @app.command()
