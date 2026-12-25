@@ -17,7 +17,6 @@ def add(
 @app.command()
 def get(name: str):
     print(stb.get(name), f"<-- was inside {name}")
-    print(f"Deleting user: {name}")
 @app.command()
 def list():
     print("Listing files....")
