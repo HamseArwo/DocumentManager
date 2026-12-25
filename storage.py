@@ -2,15 +2,14 @@ from typing import Protocol
 from pathlib import Path
 current = Path.cwd() / "database"
 class StorageBackend():
-    def save(self, name:str, content:str) -> None:
+    def save(self, name:str, content:str, overwrite: bool = False) -> None:
         file = Path(current / f"{name}")
-        if not self.file_exists(file):
-            file.touch()
+
+        if overwrite:
             file.write_text(content, encoding="utf-8")
         else:
-            print(f"File {name} already exists.")
-        
-        
+            file.open("a", encoding="utf-8").write(content)
+
 
         pass
     def get (self,name:str) -> str:
