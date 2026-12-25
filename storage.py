@@ -17,10 +17,16 @@ class StorageBackend():
             return f"File {name} does not exist!"
         file = Path(current / f"{name}")
         return(file.read_text(encoding="utf-8"))
-    def lists (self) -> list[str]: 
+    def lists (self) -> list[str]:
+        return [f.name for f in current.iterdir() if f.is_file()]
         pass
     def delete (self, name:str) ->  str:
-        pass
+        file = Path(current / f"{name}")
+        if self.file_exists(file):
+            file.unlink()
+            return f"File {name} deleted successfully"
+        
+        return f"File {name} does not exist"
 
     def file_exists(self, file: Path) -> bool:
         return file.exists()

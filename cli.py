@@ -12,20 +12,27 @@ def add(
     overwrite: Annotated[bool,typer.Option("--overwrite", "-o", help="Overwrite the file if it already exists")] = False
     ):
 
-    print(f"Adding {name} with the body of {body}")
+    print(f"Filename: {name}")
+    print(f"Overwrite: {overwrite}")
+    print(f"Content: {body}")
     stb.save(name,body, overwrite=overwrite)
 
 
 @app.command()
 def get(name: str):
-    print(stb.get(name), f"<-- was inside {name}")
+    print(f"Getting content of {name}")
+    content = stb.get(name)
+    print(content)
 @app.command()
 def list():
     print("Listing files....")
+    print(*stb.lists(), sep=", ")
+
 
 @app.command()
-def delete(hame: str):
+def delete(name: str):
     print("Deleting Files...")
+    print(stb.delete(name))
 
 if __name__ == "__main__":
     app()
